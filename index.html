@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBTI 人格测试</title>
+  <meta name="description" content="NBTI 是一个受 MBTI 与网络人格测验启发、但更偏向当代生活语境的 20 题人格测试。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">NBTI · New-Boundary-Tempo-Impact Index</span>
+        <h1>20 道题，测出你的 NBTI 人格画像</h1>
+        <p>
+          参考 MBTI 的维度化思路和当下流行人格梗图的表达方式，我把它做成了一个更适合日常社交、学习和协作场景的人格测试。
+          结果不仅给出类型，还会告诉你优势、关系风格、压力反应和成长建议。
+        </p>
+        <div class="hero-tags">
+          <span>20 题</span>
+          <span>4 大维度</span>
+          <span>16 种组合</span>
+          <span>可复制分享</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="mini-stat">
+          <strong>维度</strong>
+          <span>新域 / 边界 / 节奏 / 影响</span>
+        </div>
+        <div class="mini-stat">
+          <strong>适合看什么</strong>
+          <span>社交状态、做事方式、决策偏好、恢复能量路径</span>
+        </div>
+        <div class="mini-stat">
+          <strong>建议</strong>
+          <span>按第一反应作答，别把自己答成理想型</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="landing" class="panel active">
+        <div class="panel-head">
+          <h2>开始前先了解 NBTI</h2>
+          <p>每题选择最符合你的程度，测试大约需要 3~5 分钟。</p>
+        </div>
+        <div class="dimension-grid">
+          <article class="dimension-card">
+            <h3>N / C</h3>
+            <p><strong>N 新域型</strong>看重可能性与新鲜感，<strong>C 定域型</strong>看重秩序与可控感。</p>
+          </article>
+          <article class="dimension-card">
+            <h3>B / A</h3>
+            <p><strong>B 联结型</strong>优先氛围与关系，<strong>A 边界型</strong>优先原则与独立性。</p>
+          </article>
+          <article class="dimension-card">
+            <h3>T / P</h3>
+            <p><strong>T 速推型</strong>先行动后优化，<strong>P 深谋型</strong>先理解后出手。</p>
+          </article>
+          <article class="dimension-card">
+            <h3>I / R</h3>
+            <p><strong>I 外显型</strong>通过表达获得能量，<strong>R 内聚型</strong>通过独处恢复状态。</p>
+          </article>
+        </div>
+        <div class="cta-row">
+          <button id="startBtn" class="primary-btn">开始测试</button>
+        </div>
+      </section>
+
+      <section id="quiz" class="panel">
+        <div class="panel-head">
+          <div class="progress-meta">
+            <span id="progressLabel">第 1 / 20 题</span>
+            <span id="completionLabel">已完成 0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <article class="question-card">
+          <div class="question-topline" id="dimensionHint"></div>
+          <h2 id="questionText"></h2>
+          <p id="questionTip" class="question-tip"></p>
+          <div id="options" class="options"></div>
+        </article>
+
+        <div class="cta-row between">
+          <button id="prevBtn" class="ghost-btn">上一题</button>
+          <button id="nextBtn" class="primary-btn">下一题</button>
+        </div>
+      </section>
+
+      <section id="result" class="panel">
+        <div class="result-hero">
+          <div>
+            <span class="eyebrow">你的类型</span>
+            <h2 id="typeCode"></h2>
+            <p id="typeTitle" class="result-title"></p>
+            <p id="typeSummary" class="result-summary"></p>
+          </div>
+          <div class="result-actions">
+            <button id="copyResultBtn" class="primary-btn">复制结果文案</button>
+            <button id="copyLinkBtn" class="ghost-btn">复制测试链接</button>
+            <button id="restartBtn" class="ghost-btn">重新测试</button>
+          </div>
+        </div>
+
+        <div class="score-grid" id="scoreGrid"></div>
+
+        <div class="insight-grid">
+          <article class="insight-card">
+            <h3>你的天然优势</h3>
+            <ul id="strengthList"></ul>
+          </article>
+          <article class="insight-card">
+            <h3>关系与协作风格</h3>
+            <ul id="relationshipList"></ul>
+          </article>
+          <article class="insight-card">
+            <h3>压力下的你</h3>
+            <ul id="stressList"></ul>
+          </article>
+          <article class="insight-card">
+            <h3>成长建议</h3>
+            <ul id="growthList"></ul>
+          </article>
+        </div>
+
+        <article class="share-card">
+          <h3>怎么发给朋友玩</h3>
+          <p>这是一个纯前端页面，可以直接把整个文件夹发给朋友，也可以把它部署到任意静态托管平台后分享链接。</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
